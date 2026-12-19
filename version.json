@@ -1,5 +1,5 @@
 {
-  "version": "4.1.1",
+  "version": "4.1.2",
   "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v4.1.2/XAGE.exe",
   "changelog": "Fix login JS, logo sidebar tengah, WA Checker Baileys (Jalur A), dan Auto-Update via GitHub Releases."
 }
