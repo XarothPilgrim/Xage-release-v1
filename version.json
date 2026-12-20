@@ -1,5 +1,5 @@
 {
-  "version": "4.1.2",
-  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v4.1.2/XAGE.exe",
-  "changelog": "• Sub-menu WhatsApp + QR & Logout WA langsung di dalam XAGE\n• Auto-sync wa_gateway_url per user & lampu status WA di topbar\n• Sub-menu Active Users & Kick (khusus admin_master) + Heartbeat\n• Tombol Simpan di Control Panel (reset ke default saat buka ulang)\n• Deskripsi baru di semua menu + Hero Harder / Faster / Stronger\n• Bubble merah notifikasi di tombol Cek Update + SVG ikon tajam\n• Custom modal Cyber Obsidian untuk Logout, Update, dan semua konfirmasi\n• Auto-pause saat cookie expired di tengah task massal\n• Perbaikan bug start_wa_gateway.bat"
+  "version": "4.1.3",
+  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/latest/download/XAGE.exe",
+  "notes": "XAGE V4.1.3: Menu Productivity (QA + SM_QA Cloud, SKOR 3-channel + HH:MM:SS, PERMATA Visit MAIN + Statcard PL/CC, BNC Batch + DCA Report), WA Checker terbuka untuk agent + Auto-Pause, optimasi RAM (lazy-import, polling idle 1.5s, cap log 200)."
 }
