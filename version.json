@@ -1,6 +1,6 @@
 {
-  "version": "5.0.0",
+  "version": "5.1.0",
   "codename": "Let Be Happen",
-  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v5.0.0/XAGE.exe",
-  "notes": "V5.0 // Let Be Happen: Remember Me, Exit Confirm (Yes/No), Neon Login Spinner, Auto->Blast (Profile + Statcard PNG + WA), Cloud BLAST_TEMPLATES, Auto-Embed & Portable Node.js LTS WA Gateway v2.0, WA Checker Export button, Default 4 workers / 1s delay."
+  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v5.1.0/XAGE.exe",
+  "notes": "V5.1.0 // Let Be Happen: Perbaikan panel Auto->Blast (showPage & toggleGroup), lengkap dengan Statcard PNG + Auto Profile + Cloud Template + Node.js v22 LTS Portable."
 }
