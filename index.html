@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>XAGE — Download Center</title>
+  <title>XAGE V5.0 — Download Center</title>
   <style>
     :root {
       --bg: #050911;
@@ -14,7 +14,6 @@
       --cyan: #00E5FF;
       --blue: #008CFF;
       --green: #22C55E;
-      --amber: #F59E0B;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -26,7 +25,7 @@
       background-color: var(--bg);
       background-image:
         radial-gradient(circle at 18% 18%, rgba(0, 140, 255, 0.18), transparent 42%),
-        radial-gradient(circle at 82% 80%, rgba(34, 197, 94, 0.12), transparent 42%),
+        radial-gradient(circle at 82% 80%, rgba(34, 197, 94, 0.14), transparent 42%),
         linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
         linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
       background-size: auto, auto, 40px 40px, 40px 40px;
@@ -39,7 +38,7 @@
 
     .wrap {
       width: 100%;
-      max-width: 960px;
+      max-width: 860px;
     }
 
     .hero {
@@ -51,7 +50,7 @@
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 34px;
+      font-size: 36px;
       font-weight: 900;
       letter-spacing: 0.08em;
       color: #F0F9FF;
@@ -62,18 +61,18 @@
       color: var(--cyan);
       font-size: 16px;
       font-weight: 800;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(0, 229, 255, 0.4);
-      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      background: rgba(0, 229, 255, 0.09);
       letter-spacing: 0.04em;
     }
 
     .tagline {
       margin-top: 8px;
-      font-size: 14px;
+      font-size: 15px;
       color: var(--muted);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
     .chips {
@@ -98,12 +97,12 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 20px;
       margin-bottom: 24px;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 720px) {
       .grid { grid-template-columns: 1fr; }
     }
 
@@ -111,7 +110,7 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 24px 20px;
+      padding: 26px 22px;
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -119,13 +118,12 @@
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .card:hover {
-      transform: translateY(-4px);
+    .card:hover { transform: translateY(-4px); }
+    .card.featured {
+      border-color: rgba(34, 197, 94, 0.52);
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.14), 0 14px 36px rgba(0, 0, 0, 0.5);
     }
-
     .card.cyan:hover { border-color: rgba(0, 229, 255, 0.65); box-shadow: 0 0 28px rgba(0, 229, 255, 0.16), 0 14px 36px rgba(0,0,0,0.5); }
-    .card.amber:hover { border-color: rgba(245, 158, 11, 0.65); box-shadow: 0 0 28px rgba(245, 158, 11, 0.16), 0 14px 36px rgba(0,0,0,0.5); }
-    .card.green:hover { border-color: rgba(34, 197, 94, 0.65); box-shadow: 0 0 28px rgba(34, 197, 94, 0.16), 0 14px 36px rgba(0,0,0,0.5); }
 
     .card-top {
       display: flex;
@@ -134,8 +132,8 @@
     }
 
     .icon-box {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
       border-radius: 12px;
       display: grid;
       place-items: center;
@@ -146,26 +144,34 @@
     .step-badge {
       font-size: 11px;
       font-weight: 800;
-      padding: 3px 9px;
+      padding: 4px 10px;
       border-radius: 999px;
       letter-spacing: 0.05em;
       text-transform: uppercase;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       color: var(--muted);
     }
 
+    .step-badge.rec {
+      border-color: rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.14);
+      color: #86EFAC;
+    }
+
     .card-title {
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 800;
       color: #F0F9FF;
     }
 
     .card-desc {
-      font-size: 13px;
-      line-height: 1.55;
+      font-size: 13.5px;
+      line-height: 1.6;
       color: var(--muted);
       flex: 1;
     }
+
+    .card-desc strong { color: #F0F9FF; }
 
     .dl-btn {
       display: inline-flex;
@@ -173,28 +179,27 @@
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 11px 14px;
+      padding: 12px 16px;
       border-radius: 10px;
-      font-size: 13px;
+      font-size: 13.5px;
       font-weight: 800;
       text-decoration: none;
       letter-spacing: 0.02em;
       transition: filter 0.15s ease, transform 0.15s ease;
     }
 
-    .dl-btn:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .btn-cyan { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #050911; }
-    .btn-amber { background: linear-gradient(135deg, #FBBF24, var(--amber)); color: #050911; }
+    .dl-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
     .btn-green { background: linear-gradient(135deg, #4ADE80, var(--green)); color: #050911; }
+    .btn-cyan { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #050911; }
 
     .guide {
       background: var(--card);
       border: 1px solid rgba(56, 189, 248, 0.18);
       border-radius: 14px;
-      padding: 18px 22px;
+      padding: 20px 24px;
       font-size: 13px;
       color: var(--muted);
-      line-height: 1.65;
+      line-height: 1.7;
     }
 
     .guide strong { color: var(--text); }
@@ -210,7 +215,7 @@
     .guide ol {
       padding-left: 18px;
       display: grid;
-      gap: 4px;
+      gap: 5px;
     }
 
     footer {
@@ -226,76 +231,66 @@
     <header class="hero">
       <div class="brand">
         <span>⚡ XAGE</span>
-        <span class="ver">V4.1.2</span>
+        <span class="ver">V5.0</span>
       </div>
-      <div class="tagline">Easier Way to Get Paid</div>
+      <div class="tagline">Let Be Happen</div>
       <div class="chips">
-        <span class="chip">Harder</span>
-        <span class="chip">Faster</span>
-        <span class="chip">Stronger</span>
+        <span class="chip">All-in-One ZIP</span>
+        <span class="chip">Node.js v22 Portable</span>
+        <span class="chip">Auto Blast &amp; Statcard</span>
       </div>
     </header>
 
     <main class="grid">
-      <!-- 1. XAGE.exe -->
+      <!-- 1. All-in-One Package (XAGE_V5.zip) -->
+      <section class="card featured">
+        <div class="card-top">
+          <div class="icon-box" style="color:var(--green);">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          <span class="step-badge rec">Direkomendasikan • Lengkap</span>
+        </div>
+        <div class="card-title">XAGE_V5.zip (Full + Node.js)</div>
+        <div class="card-desc">
+          Paket lengkap <strong>1x ekstrak langsung jalan</strong> untuk semua PC Agent &amp; Admin.
+          Sudah berisi <strong>XAGE.exe</strong>, folder <strong>wa_gateway v2.0</strong>, dan
+          <strong>Node.js v22 LTS Portable</strong> (tanpa perlu install Node.js terpisah).
+        </div>
+        <a class="dl-btn btn-green" href="https://github.com/XarothPilgrim/Xage-release-v1/releases/latest/download/XAGE_V5.zip" download="XAGE_V5.zip">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download XAGE_V5.zip (~101 MB)
+        </a>
+      </section>
+
+      <!-- 2. EXE Only Update -->
       <section class="card cyan">
         <div class="card-top">
           <div class="icon-box" style="color:var(--cyan);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </div>
-          <span class="step-badge">1 • Wajib</span>
+          <span class="step-badge">Update EXE Saja</span>
         </div>
         <div class="card-title">XAGE.exe</div>
-        <div class="card-desc">Aplikasi desktop utama XAGE versi terbaru (rilis otomatis dari GitHub Releases) untuk semua role.</div>
+        <div class="card-desc">
+          Khusus pengguna lama yang sudah punya folder <strong>wa_gateway</strong> lengkap di sebelah <code>XAGE.exe</code> dan hanya ingin memperbarui aplikasi.
+        </div>
         <a class="dl-btn btn-cyan" href="https://github.com/XarothPilgrim/Xage-release-v1/releases/latest/download/XAGE.exe" download="XAGE.exe">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download XAGE.exe
-        </a>
-      </section>
-
-      <!-- 2. Node.js LTS -->
-      <section class="card amber">
-        <div class="card-top">
-          <div class="icon-box" style="color:var(--amber);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7L12 2z"/><path d="M12 22V12"/><path d="M20.5 7L12 12 3.5 7"/></svg>
-          </div>
-          <span class="step-badge">2 • Admin</span>
-        </div>
-        <div class="card-title">Node.js (LTS)</div>
-        <div class="card-desc">Wajib terinstal 1x di PC Admin agar fitur <strong>WhatsApp Checker</strong> bisa menjalankan gateway lokal di latar belakang.</div>
-        <a class="dl-btn btn-amber" href="https://nodejs.org/en/download" target="_blank" rel="noopener noreferrer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          Download Node.js
-        </a>
-      </section>
-
-      <!-- 3. Bundle wa_gateway -->
-      <section class="card green">
-        <div class="card-top">
-          <div class="icon-box" style="color:var(--green);">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-          </div>
-          <span class="step-badge">3 • Admin</span>
-        </div>
-        <div class="card-title">Bundle wa_gateway</div>
-        <div class="card-desc">Modul lokal WhatsApp Checker (Baileys + QR dalam XAGE). Ekstrak folder <code>wa_gateway</code> tepat di sebelah <code>XAGE.exe</code>.</div>
-        <a class="dl-btn btn-green" href="wa_gateway.zip" download="wa_gateway.zip">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download wa_gateway.zip
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download XAGE.exe (~66 MB)
         </a>
       </section>
     </main>
 
     <section class="guide">
-      <div class="guide-title">Panduan Singkat Setup Admin (WhatsApp Checker)</div>
+      <div class="guide-title">Panduan Instalasi Cepat (Tanpa Install Node.js)</div>
       <ol>
-        <li>Install <strong>Node.js (LTS)</strong> sekali saja di komputer (pastikan opsi <em>Add to PATH</em> aktif).</li>
-        <li>Ekstrak <strong>wa_gateway.zip</strong> sehingga folder <strong>wa_gateway</strong> berada 1 folder dengan <strong>XAGE.exe</strong>.</li>
-        <li>Jalankan <strong>wa_gateway\start_wa_gateway.bat</strong> satu kali untuk mengunduh modul, lalu berikutnya cukup klik <strong>Start Gateway → Tampilkan QR</strong> langsung dari dalam XAGE.</li>
+        <li>Klik <strong>Download XAGE_V5.zip</strong> di atas, lalu klik kanan → <strong>Extract All</strong>.</li>
+        <li>Buka <strong>XAGE.exe</strong> (pastikan folder <strong>wa_gateway</strong> tetap berada tepat di sebelahnya) lalu klik <strong>Login</strong>.</li>
+        <li>Untuk <strong>WA Checker</strong> atau <strong>Auto → Blast</strong>, cukup klik <strong>Start WA Gateway → QR WA</strong> langsung dari dalam XAGE.</li>
       </ol>
     </section>
 
-    <footer>XAGE Download Center • Auto-update via GitHub Releases</footer>
+    <footer>XAGE V5.0 // Let Be Happen • Download Center via GitHub Releases</footer>
   </div>
 </body>
 </html>
