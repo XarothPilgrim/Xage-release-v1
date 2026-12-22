@@ -1,296 +1,336 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>XAGE V5.0 — Download Center</title>
-  <style>
-    :root {
-      --bg: #050911;
-      --card: rgba(10, 20, 38, 0.88);
-      --border: rgba(56, 189, 248, 0.24);
-      --text: #E2F1FF;
-      --muted: #8FA9C7;
-      --cyan: #00E5FF;
-      --blue: #008CFF;
-      --green: #22C55E;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XAGE — Download Center</title>
+<style>
+  :root {
+    --bg: #060c16;
+    --surface: #0b1525;
+    --surface-2: #0f1d32;
+    --border: #1e3552;
+    --neon: #38bdf8;
+    --neon-soft: #bae6fd;
+    --text: #e2e8f0;
+    --muted: #8ea3be;
+  }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: radial-gradient(circle at 50% 0%, #0d223c 0%, var(--bg) 58%);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
 
-    body {
-      min-height: 100vh;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
-      color: var(--text);
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 18% 18%, rgba(0, 140, 255, 0.18), transparent 42%),
-        radial-gradient(circle at 82% 80%, rgba(34, 197, 94, 0.14), transparent 42%),
-        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-      background-size: auto, auto, 40px 40px, 40px 40px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 36px 20px;
-    }
+  .wrap {
+    width: 100%;
+    max-width: 760px;
+    text-align: center;
+  }
 
-    .wrap {
-      width: 100%;
-      max-width: 860px;
-    }
+  /* Electric Orbit Ring Logo — Identik dengan XAGE v.6.1.1 */
+  .orbit-logo {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 20px;
+    border-radius: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, #123154 0%, #081220 78%);
+    border: 1.5px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.45), inset 0 0 12px rgba(56, 189, 248, 0.25);
+    overflow: hidden;
+    user-select: none;
+  }
+  .orbit-logo::before {
+    content: "";
+    position: absolute;
+    inset: -48%;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      transparent 55deg,
+      #38bdf8 85deg,
+      #ffffff 92deg,
+      #38bdf8 100deg,
+      transparent 130deg,
+      transparent 235deg,
+      #0ea5e9 265deg,
+      #e0f2fe 272deg,
+      #38bdf8 280deg,
+      transparent 310deg
+    );
+    animation: orbitSpin 2.5s linear infinite;
+    z-index: 0;
+  }
+  .orbit-logo::after {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border-radius: 19px;
+    background: radial-gradient(circle at 50% 45%, #123154 0%, #081220 78%);
+    z-index: 1;
+  }
+  .orbit-txt {
+    position: relative;
+    z-index: 2;
+    font-family: 'Fredoka', 'Arial Rounded MT Bold', 'Segoe UI', sans-serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: #e0f2fe;
+    text-shadow: 0 0 12px var(--neon), 0 0 22px rgba(56, 189, 248, 0.55);
+  }
+  .orbit-spark-svg {
+    position: absolute;
+    inset: -6px;
+    width: calc(100% + 12px);
+    height: calc(100% + 12px);
+    pointer-events: none;
+    z-index: 4;
+  }
+  .orbit-spark {
+    fill: none;
+    stroke: #bae6fd;
+    stroke-width: 1.8;
+    filter: drop-shadow(0 0 4px #38bdf8);
+    opacity: 0;
+    animation: sparkPop 1.9s infinite;
+  }
+  @keyframes orbitSpin { to { transform: rotate(360deg); } }
+  @keyframes sparkPop {
+    0%, 70%, 100% { opacity: 0; }
+    72% { opacity: 1; }
+    76% { opacity: .25; }
+    79% { opacity: .95; }
+    83% { opacity: 0; }
+  }
 
-    .hero {
-      text-align: center;
-      margin-bottom: 34px;
-    }
+  .brand-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .brand-title {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--neon-soft);
+    text-shadow: 0 0 14px rgba(56, 189, 248, 0.75);
+  }
+  .ver-pill {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: var(--neon-soft);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    padding: 4px 11px;
+    border-radius: 99px;
+  }
 
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 36px;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      color: #F0F9FF;
-      text-shadow: 0 0 24px rgba(0, 229, 255, 0.35);
-    }
+  .tagline {
+    font-size: 13.5px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
 
-    .brand .ver {
-      color: var(--cyan);
-      font-size: 16px;
-      font-weight: 800;
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(0, 229, 255, 0.45);
-      background: rgba(0, 229, 255, 0.09);
-      letter-spacing: 0.04em;
-    }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  @media (max-width: 640px) {
+    .cards { grid-template-columns: 1fr; }
+    .brand-title { font-size: 30px; }
+  }
 
-    .tagline {
-      margin-top: 8px;
-      font-size: 15px;
-      color: var(--muted);
-      letter-spacing: 0.05em;
-    }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px 24px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .card:hover {
+    border-color: var(--neon);
+    box-shadow: 0 0 24px rgba(56, 189, 248, 0.14);
+  }
+  .card.featured {
+    border-color: rgba(56, 189, 248, 0.5);
+    background: linear-gradient(180deg, #0e1d33 0%, var(--surface) 100%);
+  }
 
-    .chips {
-      margin-top: 14px;
-      display: inline-flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+  .card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .card-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    color: var(--neon-soft);
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.1);
+    padding: 3px 10px;
+    border-radius: 99px;
+  }
+  .card-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+  .card-items {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .card-items li {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--neon-soft);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 5px 10px;
+    font-family: Consolas, 'Segoe UI', monospace;
+  }
 
-    .chip {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #BAE6FD;
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      background: rgba(14, 28, 52, 0.72);
-    }
+  .dl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 0.3px;
+    transition: background 0.15s, box-shadow 0.15s, transform 0.1s;
+  }
+  .dl-btn:active { transform: translateY(1px); }
+  .dl-btn.primary {
+    background: #0284c7;
+    color: #ffffff;
+    border: 1px solid var(--neon);
+    box-shadow: 0 0 14px rgba(56, 189, 248, 0.3);
+  }
+  .dl-btn.primary:hover {
+    background: #0369a1;
+    box-shadow: 0 0 22px rgba(56, 189, 248, 0.55);
+  }
+  .dl-btn.secondary {
+    background: transparent;
+    color: var(--neon-soft);
+    border: 1px solid rgba(56, 189, 248, 0.5);
+  }
+  .dl-btn.secondary:hover {
+    background: rgba(56, 189, 248, 0.12);
+    border-color: var(--neon);
+  }
 
-    .grid {
-      display: grid;
-      grid-template-columns: 1.35fr 1fr;
-      gap: 20px;
-      margin-bottom: 24px;
-    }
-
-    @media (max-width: 720px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 26px 22px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.45);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .card:hover { transform: translateY(-4px); }
-    .card.featured {
-      border-color: rgba(34, 197, 94, 0.52);
-      box-shadow: 0 0 32px rgba(34, 197, 94, 0.14), 0 14px 36px rgba(0, 0, 0, 0.5);
-    }
-    .card.cyan:hover { border-color: rgba(0, 229, 255, 0.65); box-shadow: 0 0 28px rgba(0, 229, 255, 0.16), 0 14px 36px rgba(0,0,0,0.5); }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .icon-box {
-      width: 46px;
-      height: 46px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      border: 1px solid currentColor;
-      background: rgba(255, 255, 255, 0.03);
-    }
-
-    .step-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: var(--muted);
-    }
-
-    .step-badge.rec {
-      border-color: rgba(34, 197, 94, 0.5);
-      background: rgba(34, 197, 94, 0.14);
-      color: #86EFAC;
-    }
-
-    .card-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #F0F9FF;
-    }
-
-    .card-desc {
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: var(--muted);
-      flex: 1;
-    }
-
-    .card-desc strong { color: #F0F9FF; }
-
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-size: 13.5px;
-      font-weight: 800;
-      text-decoration: none;
-      letter-spacing: 0.02em;
-      transition: filter 0.15s ease, transform 0.15s ease;
-    }
-
-    .dl-btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
-    .btn-green { background: linear-gradient(135deg, #4ADE80, var(--green)); color: #050911; }
-    .btn-cyan { background: linear-gradient(135deg, var(--cyan), var(--blue)); color: #050911; }
-
-    .guide {
-      background: var(--card);
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      border-radius: 14px;
-      padding: 20px 24px;
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-
-    .guide strong { color: var(--text); }
-    .guide-title {
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--cyan);
-      margin-bottom: 8px;
-    }
-
-    .guide ol {
-      padding-left: 18px;
-      display: grid;
-      gap: 5px;
-    }
-
-    footer {
-      margin-top: 22px;
-      text-align: center;
-      font-size: 11.5px;
-      color: #64748B;
-    }
-  </style>
+  footer {
+    margin-top: 34px;
+    font-size: 12px;
+    color: #5c7596;
+    letter-spacing: 0.4px;
+  }
+</style>
 </head>
 <body>
-  <div class="wrap">
-    <header class="hero">
-      <div class="brand">
-        <span>⚡ XAGE</span>
-        <span class="ver">V5.0</span>
-      </div>
-      <div class="tagline">Let Be Happen</div>
-      <div class="chips">
-        <span class="chip">All-in-One ZIP</span>
-        <span class="chip">Node.js v22 Portable</span>
-        <span class="chip">Auto Blast &amp; Statcard</span>
-      </div>
-    </header>
+  <main class="wrap">
+    <!-- Logo Electric Orbit Ring -->
+    <div class="orbit-logo" aria-label="XAGE Logo">
+      <span class="orbit-txt">XG</span>
+      <svg class="orbit-spark-svg" viewBox="0 0 118 118">
+        <path class="orbit-spark" d="M16 14 L22 8 L20 20 L28 16" />
+        <path class="orbit-spark" d="M100 98 L106 108 L96 104 L102 114" />
+      </svg>
+    </div>
 
-    <main class="grid">
-      <!-- 1. All-in-One Package (XAGE_V5.zip) -->
-      <section class="card featured">
-        <div class="card-top">
-          <div class="icon-box" style="color:var(--green);">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+    <div class="brand-row">
+      <h1 class="brand-title">XAGE</h1>
+      <span class="ver-pill" id="ver-badge">v6.1.1</span>
+    </div>
+    <p class="tagline">Easier Way to Get Paid</p>
+
+    <section class="cards">
+      <!-- Full Package -->
+      <article class="card featured">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">Full Package</span>
           </div>
-          <span class="step-badge rec">Direkomendasikan • Lengkap</span>
+          <h2 class="card-title">XAGE Full Bundle</h2>
+          <ul class="card-items">
+            <li>XAGE.exe</li>
+            <li>wa_gateway/</li>
+            <li>credentials.json</li>
+          </ul>
         </div>
-        <div class="card-title">XAGE_V5.zip (Full + Node.js)</div>
-        <div class="card-desc">
-          Paket lengkap <strong>1x ekstrak langsung jalan</strong> untuk semua PC Agent &amp; Admin.
-          Sudah berisi <strong>XAGE.exe</strong>, folder <strong>wa_gateway v2.0</strong>, dan
-          <strong>Node.js v22 LTS Portable</strong> (tanpa perlu install Node.js terpisah).
-        </div>
-        <a class="dl-btn btn-green" href="https://github.com/XarothPilgrim/Xage-release-v1/releases/latest/download/XAGE_V5.zip" download="XAGE_V5.zip">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download XAGE_V5.zip (~101 MB)
+        <a id="btn-full" class="dl-btn primary" href="https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v6.1.1/XAGE_V6.1.1.zip" target="_blank" rel="noopener">
+          Download Full Package
         </a>
-      </section>
+      </article>
 
-      <!-- 2. EXE Only Update -->
-      <section class="card cyan">
-        <div class="card-top">
-          <div class="icon-box" style="color:var(--cyan);">
-            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <!-- Executable Only -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-badge">Update Only</span>
           </div>
-          <span class="step-badge">Update EXE Saja</span>
+          <h2 class="card-title">XAGE.exe</h2>
+          <ul class="card-items">
+            <li>XAGE.exe</li>
+          </ul>
         </div>
-        <div class="card-title">XAGE.exe</div>
-        <div class="card-desc">
-          Khusus pengguna lama yang sudah punya folder <strong>wa_gateway</strong> lengkap di sebelah <code>XAGE.exe</code> dan hanya ingin memperbarui aplikasi.
-        </div>
-        <a class="dl-btn btn-cyan" href="https://github.com/XarothPilgrim/Xage-release-v1/releases/latest/download/XAGE.exe" download="XAGE.exe">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download XAGE.exe (~66 MB)
+        <a id="btn-exe" class="dl-btn secondary" href="https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v6.1.1/XAGE.exe" target="_blank" rel="noopener">
+          Download XAGE.exe
         </a>
-      </section>
-    </main>
-
-    <section class="guide">
-      <div class="guide-title">Panduan Instalasi Cepat (Tanpa Install Node.js)</div>
-      <ol>
-        <li>Klik <strong>Download XAGE_V5.zip</strong> di atas, lalu klik kanan → <strong>Extract All</strong>.</li>
-        <li>Buka <strong>XAGE.exe</strong> (pastikan folder <strong>wa_gateway</strong> tetap berada tepat di sebelahnya) lalu klik <strong>Login</strong>.</li>
-        <li>Untuk <strong>WA Checker</strong> atau <strong>Auto → Blast</strong>, cukup klik <strong>Start WA Gateway → QR WA</strong> langsung dari dalam XAGE.</li>
-      </ol>
+      </article>
     </section>
 
-    <footer>XAGE V5.0 // Let Be Happen • Download Center via GitHub Releases</footer>
-  </div>
+    <footer>Xaroth Pilgrim &bull; Official Release Portal</footer>
+  </main>
+
+  <script>
+    (async () => {
+      try {
+        const res = await fetch("https://api.github.com/repos/XarothPilgrim/Xage-release-v1/releases/latest");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data.tag_name) document.getElementById("ver-badge").textContent = data.tag_name;
+        const assets = Array.isArray(data.assets) ? data.assets : [];
+        const zipAsset = assets.find(a => /\.zip$/i.test(a.name));
+        const exeAsset = assets.find(a => /^xage\.exe$/i.test(a.name));
+        if (zipAsset?.browser_download_url) document.getElementById("btn-full").href = zipAsset.browser_download_url;
+        if (exeAsset?.browser_download_url) document.getElementById("btn-exe").href = exeAsset.browser_download_url;
+      } catch (_) {}
+    })();
+  </script>
 </body>
 </html>
