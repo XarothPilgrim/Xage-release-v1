@@ -1,6 +1,6 @@
 {
-  "version": "5.1.0",
-  "codename": "Let Be Happen",
-  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v5.1.0/XAGE.exe",
-  "notes": "V5.1.0 // Let Be Happen: Perbaikan panel Auto->Blast (showPage & toggleGroup), lengkap dengan Statcard PNG + Auto Profile + Cloud Template + Node.js v22 LTS Portable."
+  "version": "6.1.1",
+  "codename": "Xaroth Pilgrim",
+  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v6.1.1/XAGE.exe",
+  "notes": "XAGE v.6.1.1 — Perbaikan bug deadlock/Not Responding saat klik X (close instan async + os._exit safety timer), perbaikan logout, serta 1 User ID darurat tanpa password (XAROTH_RESCUE) untuk mode offline/darurat."
 }
