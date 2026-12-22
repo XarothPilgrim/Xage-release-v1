@@ -1,6 +1,6 @@
 {
-  "version": "6.1.1",
+  "version": "6.1.3",
   "codename": "Xaroth Pilgrim",
-  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v6.1.1/XAGE.exe",
-  "notes": "XAGE v.6.1.1 — Perbaikan bug deadlock/Not Responding saat klik X (close instan async + os._exit safety timer), perbaikan logout, serta 1 User ID darurat tanpa password (XAROTH_RESCUE) untuk mode offline/darurat."
+  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v6.1.3/XAGE.exe",
+  "notes": "XAGE v.6.1.3 — Fix lampu SKOR false-red (header lengkap + tampilkan kode HTTP), auto-ping otomatis langsung setelah Update Cloud, auto-alert saat cookie TIN/SKOR expired, serta auto-retry 2x & auto-resume checkpoint untuk Email."
 }
