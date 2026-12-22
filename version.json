@@ -1,6 +1,6 @@
 {
-  "version": "6.1.3",
-  "codename": "Xaroth Pilgrim",
-  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v6.1.3/XAGE.exe",
-  "notes": "XAGE v.6.1.3 — Fix lampu SKOR false-red (header lengkap + tampilkan kode HTTP), auto-ping otomatis langsung setelah Update Cloud, auto-alert saat cookie TIN/SKOR expired, serta auto-retry 2x & auto-resume checkpoint untuk Email."
+  "version": "6.1.8",
+  "tag": "v6.1.8",
+  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v6.1.8/XAGE.exe",
+  "notes": "WA Gateway v2.0.3 (pelindung anti-crash unhandledRejection/uncaughtException, fallback @lid->@s.whatsapp.net, @whiskeysockets/baileys latest di package.json), sinkronisasi penuh fallback xage_blast.py, cek modul baileys+qrcode di start_wa_gateway.bat, serta seluruh fitur v6.1.5-v6.1.7 (Clear QR silent taskkill, live progress Email + kunci nama user sistem, validasi lampu SKOR)."
 }
