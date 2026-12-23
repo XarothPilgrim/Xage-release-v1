@@ -1,6 +1,6 @@
 {
-  "version": "6.1.8",
-  "tag": "v6.1.8",
-  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v6.1.8/XAGE.exe",
-  "notes": "WA Gateway v2.0.3 (pelindung anti-crash unhandledRejection/uncaughtException, fallback @lid->@s.whatsapp.net, @whiskeysockets/baileys latest di package.json), sinkronisasi penuh fallback xage_blast.py, cek modul baileys+qrcode di start_wa_gateway.bat, serta seluruh fitur v6.1.5-v6.1.7 (Clear QR silent taskkill, live progress Email + kunci nama user sistem, validasi lampu SKOR)."
+  "version": "7.0.0",
+  "tag": "v7.0.0",
+  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v7.0.0/XAGE.exe",
+  "notes": "XAGE V7.0.0: Upgrade Statcard PNG Blast (960x1116, font tajam, warna kontras, format tanggal serial Excel DD-MM-YYYY), output semua menu ke .xlsx, akses mode Old XAGE V1 (auto-sync admin_master ke Line 1), tombol Info di AUTO & Template Setting, Export Format XLSX di Blast & Email, animasi circle spinning loader Light Blue Neon di semua tombol, 3 Session Lines (Line 1/2/3) + Connect button & lampu hijau/merah, serta dropdown user pojok kanan atas."
 }
