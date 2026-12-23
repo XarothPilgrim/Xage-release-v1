@@ -1,6 +1,6 @@
 {
-  "version": "7.0.0",
-  "tag": "v7.0.0",
-  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v7.0.0/XAGE.exe",
-  "notes": "XAGE V7.0.0: Upgrade Statcard PNG Blast (960x1116, font tajam, warna kontras, format tanggal serial Excel DD-MM-YYYY), output semua menu ke .xlsx, akses mode Old XAGE V1 (auto-sync admin_master ke Line 1), tombol Info di AUTO & Template Setting, Export Format XLSX di Blast & Email, animasi circle spinning loader Light Blue Neon di semua tombol, 3 Session Lines (Line 1/2/3) + Connect button & lampu hijau/merah, serta dropdown user pojok kanan atas."
+  "version": "7.1.1",
+  "tag": "v7.1.1",
+  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v7.1.1/XAGE.exe",
+  "notes": "XAGE V7.1.1: Sinkronisasi lampu hijau/merah & cookies per-line (TIN/SKOR), anti-reset draf saat pindah line, isolasi multi-admin_master + popup Line Picker saat bentrok, banner progres auto-update non-blocking di atas (download -> install -> restart), serta seluruh fitur V7 (Statcard PNG baru, output BNC XLSX multi-sheet, XAGE V1 Old mode, Export Format Blast/Email, Info modals, Neon click spinner)."
 }
