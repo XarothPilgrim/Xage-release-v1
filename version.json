@@ -1,6 +1,6 @@
 {
-  "version": "7.1.1",
-  "tag": "v7.1.1",
-  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v7.1.1/XAGE.exe",
-  "notes": "XAGE V7.1.1: Sinkronisasi lampu hijau/merah & cookies per-line (TIN/SKOR), anti-reset draf saat pindah line, isolasi multi-admin_master + popup Line Picker saat bentrok, banner progres auto-update non-blocking di atas (download -> install -> restart), serta seluruh fitur V7 (Statcard PNG baru, output BNC XLSX multi-sheet, XAGE V1 Old mode, Export Format Blast/Email, Info modals, Neon click spinner)."
+  "version": "7.2.0",
+  "tag": "v7.2.0",
+  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v7.2.0/XAGE.exe",
+  "notes": "XAGE V7.2.0: Statcard PNG baru (tanpa header PT & footer, tanggal di bawah judul, urutan baru + Rincian Tagihan Detail Info fleksibel 1 halaman), fix Export Format Email & Blast (unified 12-header pipeline WA Check -> Blast -> Email), variable chip {hub_saya} & sinkron custom chips ke Info Blast/Email semua role, hapus XAGE V1 Old & tombol header Auto-Fallback/Cek Update (dipindah ke dropdown + red bubble), pindah line tidak memutus session aktif, konfirmasi restart pasca-download update (overwrite XAGE.exe langsung), serta tombol X langsung close sebelum login & popup konfirmasi setelah login."
 }
