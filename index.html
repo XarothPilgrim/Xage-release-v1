@@ -8,20 +8,17 @@
   <style>
     :root {
       --bg: #050a14;
-      --surface: rgba(11, 20, 38, 0.82);
+      --surface: rgba(11, 20, 38, 0.84);
       --border: rgba(56, 189, 248, 0.16);
       --border-hover: rgba(56, 189, 248, 0.58);
       --neon: #38bdf8;
       --neon-soft: rgba(56, 189, 248, 0.14);
       --text: #f1f5f9;
       --muted: #8fa3bf;
+      --danger: #f87171;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       min-height: 100%;
@@ -211,6 +208,8 @@
       border: 1px solid rgba(56, 189, 248, 0.35);
       color: var(--neon);
       background: rgba(56, 189, 248, 0.08);
+      cursor: pointer;
+      font-family: inherit;
       transition: background 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
     }
 
@@ -230,6 +229,85 @@
       background: #7dd3fc;
       border-color: #7dd3fc;
       box-shadow: 0 0 22px rgba(56, 189, 248, 0.6);
+    }
+
+    /* Password Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 14, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 360px;
+      background: #0a1426;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 16px;
+      padding: 24px 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 28px rgba(56, 189, 248, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pw-input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #050b16;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      color: #f8fafc;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .pw-input:focus {
+      border-color: var(--neon);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .pw-err {
+      font-size: 12px;
+      color: var(--danger);
+      min-height: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-cancel {
+      background: transparent;
+      border-color: rgba(148, 163, 184, 0.3);
+      color: var(--muted);
+    }
+
+    .btn-cancel:hover {
+      background: rgba(148, 163, 184, 0.12);
+      color: #ffffff;
+      box-shadow: none;
     }
 
     footer {
@@ -261,12 +339,8 @@
     }
 
     @media (max-width: 760px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-      h1 {
-        font-size: 28px;
-      }
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
     }
   </style>
 </head>
@@ -299,7 +373,7 @@
           <div class="card-title">Full Package</div>
           <div class="card-file">XAGE.exe &bull; wa_gateway &bull; credentials.json</div>
         </div>
-        <a class="btn solid" href="https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v7.1.1/XAGE_V7.1.1_Full_Bundle.zip">
+        <a class="btn solid" href="https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v7.1.1/XAGE_V7.1.1.zip">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download ZIP
         </a>
@@ -319,7 +393,7 @@
         </div>
         <div class="card-info">
           <div class="card-title">XAGE.exe</div>
-          <div class="card-file">Windows 64-bit • v7.1.1</div>
+          <div class="card-file">Windows 64-bit &bull; v7.1.1</div>
         </div>
         <a class="btn" href="https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v7.1.1/XAGE.exe">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -327,25 +401,25 @@
         </a>
       </article>
 
-      <!-- XAGE V1 -->
+      <!-- XAGE V1 (Protected) -->
       <article class="card">
         <div class="card-top">
           <div class="card-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="16 18 22 12 16 6"/>
-              <polyline points="8 6 2 12 8 18"/>
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
           </div>
-          <span class="pill">Legacy</span>
+          <span class="pill">Protected</span>
         </div>
         <div class="card-info">
           <div class="card-title">XAGE V1</div>
           <div class="card-file">XAGE_V1.py</div>
         </div>
-        <a class="btn" href="https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v7.1.1/XAGE_V1.py">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <button type="button" class="btn" onclick="openV1Gate()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
           Download V1
-        </a>
+        </button>
       </article>
     </section>
 
@@ -355,5 +429,70 @@
       <a href="https://github.com/XarothPilgrim/Xage-release-v1/releases/tag/v7.1.1" target="_blank" rel="noopener noreferrer">GitHub Release v7.1.1</a>
     </footer>
   </main>
+
+  <!-- Password Modal for XAGE V1 -->
+  <div id="v1-modal" class="modal-bg" onclick="if(event.target===this)closeV1Gate()">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="v1-modal-title">
+      <div class="modal-title" id="v1-modal-title">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        Password Required
+      </div>
+      <input id="v1-pw" class="pw-input" type="password" placeholder="Masukkan password..." autocomplete="off" onkeydown="if(event.key==='Enter')verifyV1Download()" />
+      <div id="v1-err" class="pw-err"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-cancel" onclick="closeV1Gate()">Batal</button>
+        <button type="button" class="btn solid" onclick="verifyV1Download()">Unlock & Download</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const V1_URL = "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v7.1.1/XAGE_V1.py";
+    // SHA-256 hash password (default: xarothv1)
+    const V1_PASS_HASH = "5c5a46c0b38161423864906f4decaf677773998b9ea952da517310b04fafc484";
+
+    function openV1Gate() {
+      const m = document.getElementById("v1-modal");
+      const inp = document.getElementById("v1-pw");
+      const err = document.getElementById("v1-err");
+      if (err) err.textContent = "";
+      if (inp) inp.value = "";
+      if (m) m.classList.add("open");
+      setTimeout(() => inp && inp.focus(), 60);
+    }
+
+    function closeV1Gate() {
+      document.getElementById("v1-modal")?.classList.remove("open");
+    }
+
+    async function sha256Hex(text) {
+      const enc = new TextEncoder().encode(text);
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function verifyV1Download() {
+      const inp = document.getElementById("v1-pw");
+      const err = document.getElementById("v1-err");
+      const val = (inp ? inp.value : "").trim();
+      if (!val) {
+        if (err) err.textContent = "Password wajib diisi.";
+        return;
+      }
+      const hex = await sha256Hex(val);
+      if (hex !== V1_PASS_HASH) {
+        if (err) err.textContent = "Password salah.";
+        if (inp) inp.select();
+        return;
+      }
+      closeV1Gate();
+      const a = document.createElement("a");
+      a.href = V1_URL;
+      a.download = "XAGE_V1.py";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+  </script>
 </body>
 </html>
