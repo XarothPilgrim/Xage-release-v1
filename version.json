@@ -1,6 +1,7 @@
 {
-  "version": "7.2.1",
-  "tag": "v7.2.1",
-  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v7.2.1/XAGE.exe",
-  "notes": "XAGE V7.2.1: Penyatuan Statcard PNG baru ke menu Dashboard TIN -> Profile & AUTO -> Blast (1 sumber xage_blast.render_statcard_png, tanpa PT Akulaku Finance & footer alamat/CS, tanggal di bawah judul, urutan baru + Rincian Tagihan fleksibel 1 halaman), serta dukungan tag otomatis dari seluruh header Excel sesuai kebutuhan template Blast & Email."
+  "version": "8.0.0",
+  "tag": "v8.0.0",
+  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v8.0.0/XAGE.exe",
+  "bundle_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v8.0.0/XAGE_V8.0.0.zip",
+  "notes": "v8.0.0: Single Logout di dropdown user, Change Theme (Original Blue Neon Light & White Absolute Black Line), Statcard 2 View (View 1 ringkas untuk Profile & Blast, View 2 Detail Info tanpa Subtotal, tanggal di kanan, multi Jenis Produk vertikal), menu Main Menu -> Format Info (ADMIN_MASTER edit & save) + panel view-only scroll vertikal di Blast & Email, hapus Export di Blast/Email & rename Info -> Panduan, Overview tanpa Cek Lampu & Channels, serta perbaikan Absen (hari masuk kosong kena deduction cap harian sesuai tim)."
 }
