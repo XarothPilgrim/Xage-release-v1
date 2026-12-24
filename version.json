@@ -1,7 +1,7 @@
 {
-  "version": "8.0.0",
-  "tag": "v8.0.0",
-  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v8.0.0/XAGE.exe",
-  "bundle_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v8.0.0/XAGE_V8.0.0.zip",
-  "notes": "v8.0.0: Single Logout di dropdown user, Change Theme (Original Blue Neon Light & White Absolute Black Line), Statcard 2 View (View 1 ringkas untuk Profile & Blast, View 2 Detail Info tanpa Subtotal, tanggal di kanan, multi Jenis Produk vertikal), menu Main Menu -> Format Info (ADMIN_MASTER edit & save) + panel view-only scroll vertikal di Blast & Email, hapus Export di Blast/Email & rename Info -> Panduan, Overview tanpa Cek Lampu & Channels, serta perbaikan Absen (hari masuk kosong kena deduction cap harian sesuai tim)."
+  "version": "8.0.1",
+  "tag": "v8.0.1",
+  "download_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v8.0.1/XAGE.exe",
+  "bundle_url": "https://github.com/XarothPilgrim/Xage-release-v1/releases/download/v8.0.1/XAGE_V8.0.1.zip",
+  "notes": "v8.0.1: Perbaikan switch Statcard View 1 / View 2 (preview, klik-zoom, dan Simpan PNG sekarang mengikuti view aktif), hapus tombol Zoom di header, hapus pemisah '//', pindahkan tombol Simpan PNG ukuran ringkas ke footer di bawah Statcard, dan pastikan View 2 selalu menampilkan seksi Rincian Tagihan (termasuk saat 0 item)."
 }
